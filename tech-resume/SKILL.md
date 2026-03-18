@@ -1,163 +1,276 @@
 ---
 name: tech-resume
-description: "Use this skill whenever a user wants to create, review, improve, or polish a technical resume or CV, especially for software engineering, CS, or related tech roles. Triggers include: any mention of '简历', 'resume', 'CV', '校招', '实习', 'internship', 'campus recruitment', '春招', '秋招', or requests to write/review/improve a resume for tech positions. Also trigger when the user provides project descriptions, work experience, or skills and wants them formatted into a resume, or when they ask for resume advice specific to software/tech roles. Covers both Chinese (国内互联网校招/社招) and international tech job markets. If the user asks to produce the resume as a file, combine this skill with the docx or pdf skill for output."
+description: "Use this skill whenever a user wants to create, review, improve, or polish a technical resume or CV, especially for software engineering, CS, or related tech roles. Triggers include: any mention of '简历', 'resume', 'CV', '校招', '实习', 'internship', 'campus recruitment', '春招', '秋招', or requests to write/review/improve a resume for tech positions. Also trigger when the user provides project descriptions, work experience, or skills and wants them formatted into a resume, or when they ask for resume advice specific to software/tech roles. Covers both Chinese (国内互联网校招/社招) and international tech job markets, all seniority levels from intern to staff+. If the user asks to produce the resume as a file, combine this skill with the docx or pdf skill for output. Also trigger when users ask about LinkedIn optimization, how to tailor a resume for a specific job posting, or want help translating a Chinese resume to English (or vice versa)."
 ---
 
 # Tech Resume Skill
 
-Create professional, ATS-friendly technical resumes optimized for software engineering internships, campus recruitment, and junior developer positions.
+Create professional, ATS-friendly technical resumes for software engineering and related tech roles — from intern to staff-level, for both Chinese and international markets.
 
-## Core Principles
+## Language Adaptation
 
-1. **One page only** — 筛简历的人每份只花几分钟甚至不到一分钟，三四页简历外加大量业务和技术细节，读起来真的很痛苦。一页纸，每一行都要值得留下。
-2. **30 秒扫描测试** — 站在读简历的人的角度思考：如果他只有 30 秒看你的简历，你希望通过什么方式让他立刻看到你最大的亮点？通过加粗、合理的视觉层次和排版设计来引导视线。
-3. **没有"规定"模板** — 简历没有任何硬性规定什么必须放、什么不能放。任何你觉得是亮点的都可以放，觉得价值不高的就大胆删掉。下面的结构只是推荐框架，按你的实际情况灵活调整。
-4. **同时为人和 AI 而写** — 很多公司会用 AI 抽取简历的结构化信息再做初筛，所以简历需要对人类可读性好（视觉层次清晰）的同时对机器也友好（文本结构规整、关键词明确、避免纯图片简历）。
-5. **Quantify everything** — "Improved API response time by 40%" beats "optimized backend performance."
-6. **Tailor to the role** — Emphasize skills and projects that match the target position's JD.
-7. **Show, don't tell** — Replace subjective claims ("strong learner") with evidence ("LeetCode 300+ solved, contest rating 1800+").
-8. **Tech-specific language** — Use precise technical terms: "Gin framework" not "a Go web framework."
+Match the user's language. If they write in Chinese, respond in Chinese and produce a Chinese resume. If they write in English, respond in English and produce an English resume. If they provide a JD in one language but converse in another, ask which language they want the resume in.
+
+## Core Philosophy
+
+The person reading your resume — whether a recruiter doing a first pass, a hiring manager squinting at a screen between meetings, or an AI system parsing structured fields — will spend very little time on it. Maybe 30 seconds for a human, maybe less. Everything in the resume should earn its place.
+
+This means:
+
+**Ruthless prioritization.** There's no mandatory template. Any section that showcases a genuine strength belongs; anything that doesn't should go. A student with amazing open-source contributions but mediocre GPA should lead with projects, not education. A senior engineer with a decade of impact should not waste space listing coursework.
+
+**Evidence over assertion.** "Improved API latency by 40%" is useful information. "Strong problem-solving skills" is not — it's a claim anyone can make. Every bullet should pass the "so what?" test: if removing it loses no concrete information, cut it.
+
+**Write for both humans and machines.** Many companies use ATS or AI systems to extract structured data from resumes before a human ever sees them. This means: use standard section headings, keep text selectable (not image-only), spell out acronyms on first use, and avoid complex multi-column layouts that confuse parsers. At the same time, use visual hierarchy — bold key metrics, put the most impressive content first — so a human scanning quickly catches your highlights.
+
+**Quantify relentlessly.** Numbers are the fastest way to communicate impact. QPS, latency percentiles, user counts, coverage percentages, time saved — whatever is measurable and meaningful. Even rough estimates ("serving ~10K users") beat vague claims ("large user base").
+
+**Tailor to the role.** A generic resume is a missed opportunity. When a JD is available, mirror its language and emphasize matching experience. When it's not, optimize for the most common requirements of the target role type.
 
 ## Resume Structure
 
-以下是推荐的 section 顺序，但记住：简历没有固定"规定"。根据你自己的情况灵活调整——如果项目经历远强于教育背景，就把项目放前面；如果有突出的竞赛成绩，单独拉一个 section 放到显眼位置。核心原则是**把你最强的亮点放在最容易被看到的地方**。
+The sections below are a recommended framework, not a rigid template. Reorder based on what's strongest — the goal is to put the most compelling content where it gets seen first.
 
-### 1. Header (基本信息)
-- Name (large, bold), phone, email, GitHub/blog link
-- For Chinese campus recruitment: add university, expected graduation date, and political status (党员/团员) only if required
-- Do NOT include: photo, age, gender, marital status (unless culturally expected and user requests it)
-- GitHub and personal blog links are strong signals — always include if available
+### Header
+- Name (prominent), phone, email, GitHub/portfolio link
+- For Chinese campus recruitment: university, expected graduation, target position (求职意向)
+- For international: location (city) is common; no photo, age, gender, or marital status
+- GitHub and personal blog/portfolio links are strong signals for tech roles — always include if available
+- Omit: photo (unless culturally expected and requested), ID numbers, home address, birthday
 
-### 2. Education (教育背景)
-- School name, degree, major, graduation date (expected)
-- GPA — include if ≥ 3.0/4.0 or ≥ 80/100; omit if low, never lie
-- Relevant coursework — only list 4-6 courses that align with the target role
-- Awards, scholarships — brief, one line
+### Education
+- University, degree, major, graduation date
+- GPA: include if it helps (≥3.0/4.0, ≥80/100, or top N%); omit if it hurts — never fabricate
+- Relevant coursework: 4-6 courses max, only those that align with target role
+- Awards/scholarships: one line, brief
+- For senior engineers (5+ years): education can be minimal — school, degree, year. Nobody cares about your coursework at that point.
 
-### 3. Skills (技术栈)
-Format as categorized one-liners:
+### Skills / Tech Stack
+Categorized one-liners work best:
 ```
-Languages: Go, Java, Python, JavaScript/TypeScript
+Languages: Go, Java, Python, TypeScript
 Frameworks: Gin, Spring Boot, React, Next.js
-Databases: MySQL, Redis, MongoDB
-Tools: Git, Docker, Linux, CI/CD (GitHub Actions)
+Infrastructure: MySQL, Redis, Docker, Kubernetes, GitHub Actions
 ```
-Rules:
-- Only list technologies you can discuss in an interview
-- Order by proficiency (strongest first)
-- Avoid proficiency ratings (★★★☆☆ or "熟练/了解") — they're subjective and waste space
-- Group logically: languages → frameworks → databases → infrastructure/tools
+- Only list what you can discuss confidently in an interview
+- Order by proficiency within each category
+- Avoid subjective ratings (★★★☆ or "熟练/了解") — they waste space and mean different things to different people
+- For senior roles, this section can be shorter — your experience section already demonstrates your stack
 
-### 4. Experience (实习/工作经历)
-If the user has internship experience, place this before projects. Format:
+### Experience
+For anyone with professional experience (internships count), this is typically the strongest section.
 
+Format:
 ```
-**Company Name** | Role | Date Range
-- [Action verb] + [what you did] + [with what tech] + [achieving what result]
-- Designed and implemented a distributed task scheduler using Go and Redis, reducing job latency by 35%
-- Built RESTful APIs serving 10K+ QPS with Gin framework, integrated JWT auth and rate limiting
+**Company Name** | Role Title | Start – End
+- [Action verb] + [what you built/did] + [with what tech] + [achieving what measurable result]
 ```
 
-Rules:
-- 3-5 bullet points per role
-- Every bullet starts with a strong action verb: 设计/实现/优化/搭建/重构 (Designed/Implemented/Optimized/Built/Refactored)
-- Avoid: 参与/协助/负责 (Participated/Assisted/Responsible for) — these are weak
-- Quantify when possible: QPS, latency reduction %, lines of code, user count
+Writing strong bullets:
+- Start every bullet with a strong action verb: Designed, Implemented, Optimized, Built, Refactored, Migrated, Led (设计、实现、优化、搭建、重构、迁移、主导)
+- Avoid weak verbs: Participated, Assisted, Responsible for (参与、协助、负责) — these describe job descriptions, not achievements
+- Use the XYZ formula: Accomplished [X] as measured by [Y], by doing [Z]
+- 3-5 bullets per role; each one should convey distinct value
+- Most impactful bullet first within each role
 
-### 5. Projects (项目经历)
-The most important section for students without internship experience. Format:
+For senior/staff roles, also consider:
+- Scope indicators: team size led, number of services owned, org-wide impact
+- Technical leadership: design docs authored, architecture decisions, mentorship
+- Business impact: revenue influenced, cost reduction, customer-facing metrics
 
+### Projects
+The most important section for those without (or with limited) professional experience.
+
+Format:
 ```
 **Project Name** — One-line description | Tech Stack | [GitHub link]
-- What the project does (1 sentence, user-facing value)
-- Your specific contribution (3-4 bullets using action verbs)
-- Technical highlights (architecture decisions, performance numbers)
+- What it does (user-facing value, one sentence)
+- Your specific contributions (3-4 bullets with action verbs)
+- Technical highlights (architecture choices, performance numbers)
 ```
 
-Rules:
-- 2-3 projects maximum; depth over breadth
-- Prioritize projects that demonstrate: system design thinking, real users/deployment, non-trivial technical challenges
-- Personal projects > course assignments (shows initiative)
-- Include GitHub links for open-source projects
-- Each bullet should pass the "so what?" test — if removing it loses no information, cut it
+- 2-3 projects max — depth over breadth
+- Prioritize: real users/deployment > system design complexity > course assignments
+- Personal/open-source projects show initiative
+- Include GitHub links when possible
+- Each bullet must pass the "so what?" test
 
-### 6. Other (optional sections)
-- **Competitions/Awards**: ACM, LeetCode contests, hackathons, mathematical modeling — great differentiators
-- **Open Source Contributions**: Even small PRs to well-known projects are valuable
-- **Certifications**: Cloud certs (AWS/GCP), language certs (only if relevant)
-- **Self-evaluation**: Skip it entirely unless you have something truly concrete ("Published 2 papers in CVPR", "Maintained an OSS project with 500+ stars")
+### Optional Sections
+Include any of these if they strengthen your candidacy:
 
-## Writing the Bullet Points
+- **Competitions/Awards**: ACM-ICPC, LeetCode contests, hackathons, math modeling — strong differentiators especially for students
+- **Open Source**: Even small PRs to well-known projects demonstrate real-world collaboration
+- **Publications**: Conference papers, especially at top venues (CVPR, NeurIPS, SIGMOD, etc.)
+- **Certifications**: Cloud certs (AWS/GCP), only if relevant to the target role
+- **Speaking/Writing**: Tech talks, popular blog posts, conference presentations
 
-Use the **XYZ Formula**: Accomplished [X] as measured by [Y], by doing [Z].
+Skip: generic self-evaluations ("热爱编程"、"team player"), hobbies (unless remarkably relevant), references ("available upon request").
 
-### Strong examples:
-- "Implemented a real-time collaborative editing module using WebSocket and CRDT, supporting 50+ concurrent users with <100ms sync latency"
-- "Designed a multi-stage CI/CD pipeline with GitHub Actions, reducing deployment time from 30min to 5min"
-- "Built an AI-powered mock interview platform using Vercel AI SDK with streaming responses, serving 200+ campus users"
+## Formatting & Layout
 
-### Weak examples (avoid these):
-- "Responsible for backend development" → What did you actually build?
-- "Participated in the project" → What was YOUR contribution?
-- "Used React to build frontend" → Every React dev does this. What was special?
-- "Familiar with data structures and algorithms" → Prove it with contest results or project complexity
+### Visual Hierarchy
+The goal: someone scanning for 30 seconds should immediately catch your strongest points.
+- **Bold key metrics and outcomes** within bullet points (e.g., **P99 latency reduced 70%**, **500K DAU**)
+- Company/project names are bold by default
+- Clear section separators (bold headers + whitespace or horizontal rules)
+- Most important information first within each section
 
-## Formatting Rules
+### Typography
+- Font: clean sans-serif — Noto Sans SC for Chinese content, Inter/Calibri/Helvetica for English
+- Margins: 0.5–0.7 inch (1.2–1.8 cm)
+- Font size: name 16–18pt, section headers 12–14pt, body 10–11pt
+- Consistent date format throughout (e.g., 2024.06 – 2025.03 or Jun 2024 – Mar 2025)
+- Em-dash (—) or pipe (|) as separators, not slashes
+- Color: monochrome + at most one accent color. Restraint is professionalism.
 
-### File Naming (非常重要)
-简历 PDF 的文件名是 HR 最先看到的东西。命名格式：**姓名-学校/公司-投递岗位**，例如 `张三-XX大学-后端开发实习.pdf`。如果有突出亮点且能用几个字说清楚，可以加上，例如 `张三-XX大学-后端开发-字节实习经历.pdf`。这样 HR 看着舒服，想回头找你的简历也能非常快地找到。
+### ATS / AI Friendliness
+- Standard section titles: "Education", "Experience", "Skills" (or their standard Chinese equivalents: "教育背景", "工作/实习经历", "技术栈")
+- All text must be selectable (not image-only)
+- First occurrence of acronyms should be spelled out: "Continuous Integration/Continuous Deployment (CI/CD)"
+- Avoid complex multi-column layouts — AI parsers may scramble them
+- PDF is the preferred output format (preserves formatting across systems)
 
-### Visual Hierarchy (视觉引导)
-核心目标：让 30 秒扫一眼的人立刻抓住你最大的亮点。
-- **加粗关键数据和成果**：项目名、公司名加粗是基本操作，更重要的是在 bullet point 中对关键成果数字加粗（如 **P99 延迟降低 70%**、**日活 50 万**），让扫读者一眼就能被数字吸引
-- Section 标题用明显的分隔（加粗 + 横线或留白），形成清晰的阅读节奏
-- 最重要的信息放在每个 section 的第一条
+### File Naming
+The filename is the first thing a recruiter sees. Format: **Name-School/Company-TargetRole**
+- Chinese: `张三-XX大学-后端开发实习.pdf`
+- English: `San_Zhang_Backend_Engineer.pdf`
+- If you have a standout credential that fits in a few words, add it: `张三-XX大学-后端开发-字节实习.pdf`
 
-### ATS / AI 解析友好
-很多公司已经在用 AI 对简历做结构化抽取后供 HR 和用人经理筛选，所以：
-- 使用标准的 section 标题（"教育背景"、"项目经历"、"技术栈"），不要用花哨的自定义标题
-- 文字内容必须是可选中复制的文本，不要用纯图片简历
-- 关键技术词直接写全称，不要只用缩写（第一次出现写 "Continuous Integration/Continuous Deployment (CI/CD)"，后续可以缩写）
-- 保持简洁的排版结构（标题-内容的层级关系清晰），避免多栏复杂布局，因为 AI 解析器可能会把多栏内容混在一起
+### Page Length
+- Students/new grads/early career (< 3 years): strictly one page
+- Mid-career (3-8 years): one page preferred, two pages acceptable if the content justifies it
+- Senior/staff+ (8+ years): two pages is fine; still aim for density over padding
 
-### Typography & Layout
-- Font: Use a clean sans-serif (Noto Sans SC for Chinese, Inter/Helvetica for English)
-- Margins: 0.5-0.7 inch / 1.2-1.8 cm
-- Font size: Name 16-18pt, section headers 12-14pt, body 10-11pt
-- Consistent date format throughout (e.g., 2024.06 - 2025.03)
-- Use em-dash (—) or pipe (|) as separators, not slashes
-- Bold project/company names, not the descriptions
-- Keep color minimal — monochrome + one accent color at most
-- PDF output preferred (preserves formatting across systems)
+## Market-Specific Guidance
 
-## Chinese Campus Recruitment Specifics (国内校招特别说明)
-
-For 国内校招/春招/秋招:
+### Chinese Campus Recruitment (校招/春招/秋招)
+- Expected graduation date is critical — always include
+- "求职意向" (target position) at the top helps HR route quickly
+- 985/211 status matters in initial screening. For 双非 students: compensate by leading with strong projects, competitions, or internship experience — put your most impressive content first so the reviewer is hooked before noticing the school name
+- Political status (党员/团员): sometimes required on application forms, optional on resumes
+- Application channels matter: 内推 > 官网直投 > 招聘平台. Internal referrals can bypass screening biases
+- Many large companies (字节、阿里、腾讯 etc.) use AI keyword matching in early screening — make sure JD keywords appear naturally in your descriptions
 - Title the resume with your name, not "个人简历"
-- Expected graduation date is critical — always include it
-- 985/211 status matters; if your school isn't in those tiers (双非), compensate with strong projects, competitions, and internship experience
-- For 双非 students: lead with your strongest projects or internship, not education.把最亮的东西放在最前面，让 HR 在 30 秒内被你的实力而不是学校标签打动
-- Political status (党员) is sometimes required on application forms but optional on resumes
-- "意向岗位" (target position) at the top helps HR route your resume quickly
-- Include "求职意向：后端开发工程师（实习）" style line if applying through campus portals
 
-### 关于人工筛选偏见的应对
-人工初筛简历不可避免带有个人偏好和偏见（对学校、格式、排版的主观感受）。应对策略：
-- 内容为王：无论筛选者的偏好如何，扎实的项目经历和量化成果是最硬的通行证
-- 格式上做到"不减分"：不需要花哨设计，但要确保排版整洁、层次分明、没有低级错误
-- 针对 AI 初筛优化关键词：很多大厂（字节、阿里等）会先用系统做关键词匹配，确保简历中包含 JD 里的核心技术词
-- 多渠道投递：内推 > 官网直投 > 招聘平台，内推可以跳过很多初筛偏见
+### Chinese Social Recruitment (社招)
+- Lead with experience, not education
+- Emphasize progression: increasing scope, team size, impact across roles
+- Company reputation helps but results matter more — quantify everything
+- Include tech leadership signals: design reviews, mentoring, architecture decisions
+
+### North America / International
+- No photo, age, gender, date of birth, or marital status — ever
+- Location: city and state/country only (no street address)
+- Education goes at the bottom for experienced candidates
+- "References available upon request" is unnecessary — everyone knows this
+- For non-native English speakers: have the resume proofread for natural phrasing
+- Visa/work authorization: mention only if it's a strength ("US Citizen" or "Permanent Resident"); omit if it might cause early rejection — discuss in interviews instead
 
 ## Workflow
 
-When a user asks for resume help:
+### When creating a resume from scratch
 
-1. **Gather information**: Ask what role they're targeting, what projects/experience they have, and what tech stack they use. Check memory for existing context first.
-2. **Draft**: Write the resume content following the structure above.
-3. **Review pass**: Check every bullet against the XYZ formula. Cut anything vague.
-4. **Format**: If the user wants a file, use the docx or pdf skill to produce a professionally formatted document.
-5. **Iterate**: Present the draft and ask for feedback. Common revisions: reordering sections, expanding/condensing projects, adjusting for a specific company's JD.
+1. **Gather context**: Ask for target role/company, current experience level, tech stack, key projects, and any specific achievements. Check if the user has a JD to optimize against. If the user provides a JD, extract its key requirements and keywords.
+
+2. **Choose structure**: Based on the user's strengths, decide section order. Students without internships: Education → Skills → Projects → Optional. Experienced engineers: Header → Experience → Projects/Skills → Education. Adjust freely.
+
+3. **Draft content**: Write all sections following the principles above. For each bullet point, verify it starts with a strong verb, contains specifics, and ideally includes a number.
+
+4. **Review pass**: Read through the draft as if you're a recruiter scanning for 30 seconds. Check:
+   - Does the most impressive content jump out immediately?
+   - Does every bullet pass the "so what?" test?
+   - Are weak verbs eliminated?
+   - Are metrics bolded for visual scanning?
+   - Is the page length appropriate for the experience level?
+
+5. **Output as PDF**: Always produce the final resume as a styled PDF using the bundled `scripts/generate_resume_pdf.py` script. Structure the resume content as JSON, run the script to generate the PDF, and deliver it to the user. See the "PDF Output" section below for details.
+
+### When reviewing/improving an existing resume
+
+1. **Read carefully**: Understand what the user currently has.
+
+2. **Diagnose issues**: Common problems include weak verbs, missing quantification, poor ordering (burying strong content), irrelevant sections taking up space, inconsistent formatting, and missing keywords for target roles.
+
+3. **Prioritize feedback**: Start with high-impact changes (content and structure), then address formatting. Don't overwhelm with 20 issues at once — group them logically.
+
+4. **Rewrite, don't just comment**: Instead of saying "this bullet is weak," show the improved version. Before/after comparisons are the most effective form of feedback.
+
+5. **Iterate**: Present the revised version and ask what the user thinks. Common follow-ups: reordering sections, expanding/condensing specific projects, tailoring for a different role.
+
+### When tailoring to a specific JD
+
+1. **Extract key requirements** from the JD: required skills, nice-to-haves, responsibility keywords, team/product context.
+
+2. **Map user's experience** to JD requirements. Identify direct matches, transferable experience, and gaps.
+
+3. **Rewrite bullets** to naturally incorporate JD keywords while maintaining honesty. Don't fabricate experience — instead, emphasize the most relevant aspects of real experience.
+
+4. **Reorder sections/bullets** so the most JD-relevant content appears first.
+
+## PDF Output (Default)
+
+The resume should always be delivered as a **professionally styled PDF** — not just markdown text. This skill bundles a PDF generation script at `scripts/generate_resume_pdf.py` that handles typography, layout, and visual design automatically.
+
+### How It Works
+
+1. **Write the resume content as a JSON data file** following the schema in the script (see bottom of `scripts/generate_resume_pdf.py` for the full schema). The JSON structure mirrors the resume sections: header, skills, experience, projects, education, other.
+
+2. **Run the script** to generate the PDF:
+   ```bash
+   pip install weasyprint --break-system-packages -q
+   python <skill-path>/scripts/generate_resume_pdf.py resume_data.json output.pdf --theme modern
+   ```
+
+3. **Three color themes** are available:
+   - `modern` (default): Professional blue headers + blue accent lines. Clean and confident. Best for most use cases.
+   - `minimal`: Monochrome dark blue-grey. Understated and elegant. Good for conservative industries or senior roles.
+   - `bold`: Deep navy headers + red accent color. Eye-catching. Good for startups or creative tech roles.
+
+### Design Principles Built Into the Script
+
+- **Metric highlighting**: Wrap key numbers in `**double asterisks**` in bullet text and they'll automatically render in a colored bold that pops visually (e.g., `"P99延迟从200ms降至**60ms**"` → the "60ms" appears in bold accent color)
+- **Visual hierarchy**: Name is large (20pt), section headers are medium (12pt) with colored underlines, body text is comfortable (9.5pt)
+- **ATS-friendly**: All text is selectable, standard fonts, no multi-column layout that confuses parsers
+- **CJK support**: Uses system CJK fonts (Droid Sans Fallback) via weasyprint — Chinese, Japanese, Korean text renders correctly alongside Latin text
+- **Bullet styling**: Bullets use the accent color for the dot, creating subtle visual rhythm
+- **Date alignment**: Dates are right-aligned on the same line as company/school names
+- **A4 page size** with 15mm margins — standard for both Chinese and international markets
+
+### JSON Data Schema
+
+The JSON structure has two parts: `header` and `sections`. Sections are rendered in array order, so put the most important sections first.
+
+```json
+{
+  "header": {
+    "name": "张三",
+    "target_position": "后端开发工程师（实习）",
+    "phone": "138-xxxx-xxxx",
+    "email": "zhangsan@email.com",
+    "github": "github.com/zhangsan",
+    "blog": "zhangsan.dev",
+    "linkedin": "linkedin.com/in/zhangsan",
+    "location": "San Francisco, CA"
+  },
+  "sections": [
+    {"type": "skills", "title": "技术栈", "items": [{"category": "语言", "values": "Go, Java"}]},
+    {"type": "experience", "title": "实习经历", "items": [{"company": "...", "role": "...", "dates": "...", "tech": "", "bullets": ["..."]}]},
+    {"type": "projects", "title": "项目经历", "items": [{"name": "...", "description": "...", "tech": "...", "link": "...", "bullets": ["..."]}]},
+    {"type": "education", "title": "教育背景", "items": [{"school": "...", "degree": "...", "dates": "...", "details": ["..."]}]},
+    {"type": "summary", "title": "个人简介", "items": ["paragraph text..."]},
+    {"type": "other", "title": "其他", "items": ["bullet text with **highlighted metrics**"]}
+  ]
+}
+```
+
+All fields in `header` except `name` are optional. Section order in the array determines display order. Use `**double asterisks**` around key metrics in bullet text to highlight them.
+
+### File Naming
+
+Name the output PDF following the convention: **Name-School/Company-TargetRole.pdf**
+- Chinese: `张三-XX大学-后端开发实习.pdf`
+- English: `San_Zhang_Backend_Engineer.pdf`
 
 ## Reference
 
-For detailed templates, example resumes, and action verb lists, see `references/templates.md`.
+For templates, action verb lists, common mistakes checklist, and per-role keyword guides, see `references/templates.md`.
