@@ -153,17 +153,21 @@ OTHER
 Before finalizing, check every item:
 
 - [ ] Resume is ONE page (not 1.5, not 2)
+- [ ] PDF filename follows 姓名-学校-投递岗位 format (e.g., 张三-XX大学-后端开发实习.pdf)
 - [ ] No typos or grammar errors (run spell check)
 - [ ] Every bullet starts with an action verb
 - [ ] No "参与/协助/负责" as leading verb
 - [ ] At least 50% of bullets include a number (%, count, time)
+- [ ] Key achievement numbers are **bold** for visual scan
+- [ ] Most impressive content appears first in each section (30-second scan test)
 - [ ] Skills listed are only ones you can discuss in interview
 - [ ] GitHub link is included and repos are cleaned up (README exists, no abandoned repos pinned)
 - [ ] Contact info is correct and professional (no joke email addresses)
 - [ ] Dates are consistent format throughout
 - [ ] No self-evaluation fluff ("热爱编程、团队合作能力强")
-- [ ] PDF filename is professional: "张三_后端开发_XX大学.pdf"
 - [ ] No sensitive info: ID number, home address, exact birthday
+- [ ] ATS-friendly: all text is selectable (not image-only), standard section titles, no complex multi-column layout
+- [ ] JD keywords are naturally included in project/experience descriptions
 
 ---
 

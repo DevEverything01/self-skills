@@ -9,15 +9,18 @@ Create professional, ATS-friendly technical resumes optimized for software engin
 
 ## Core Principles
 
-1. **One page only** — Recruiters spend 15-30 seconds per resume. Every line must earn its place.
-2. **Quantify everything** — "Improved API response time by 40%" beats "optimized backend performance."
-3. **Tailor to the role** — Emphasize skills and projects that match the target position's JD.
-4. **Show, don't tell** — Replace subjective claims ("strong learner") with evidence ("LeetCode 300+ solved, contest rating 1800+").
-5. **Tech-specific language** — Use precise technical terms: "Gin framework" not "a Go web framework."
+1. **One page only** — 筛简历的人每份只花几分钟甚至不到一分钟，三四页简历外加大量业务和技术细节，读起来真的很痛苦。一页纸，每一行都要值得留下。
+2. **30 秒扫描测试** — 站在读简历的人的角度思考：如果他只有 30 秒看你的简历，你希望通过什么方式让他立刻看到你最大的亮点？通过加粗、合理的视觉层次和排版设计来引导视线。
+3. **没有"规定"模板** — 简历没有任何硬性规定什么必须放、什么不能放。任何你觉得是亮点的都可以放，觉得价值不高的就大胆删掉。下面的结构只是推荐框架，按你的实际情况灵活调整。
+4. **同时为人和 AI 而写** — 很多公司会用 AI 抽取简历的结构化信息再做初筛，所以简历需要对人类可读性好（视觉层次清晰）的同时对机器也友好（文本结构规整、关键词明确、避免纯图片简历）。
+5. **Quantify everything** — "Improved API response time by 40%" beats "optimized backend performance."
+6. **Tailor to the role** — Emphasize skills and projects that match the target position's JD.
+7. **Show, don't tell** — Replace subjective claims ("strong learner") with evidence ("LeetCode 300+ solved, contest rating 1800+").
+8. **Tech-specific language** — Use precise technical terms: "Gin framework" not "a Go web framework."
 
 ## Resume Structure
 
-Use this section order. Each section has specific rules below.
+以下是推荐的 section 顺序，但记住：简历没有固定"规定"。根据你自己的情况灵活调整——如果项目经历远强于教育背景，就把项目放前面；如果有突出的竞赛成绩，单独拉一个 section 放到显眼位置。核心原则是**把你最强的亮点放在最容易被看到的地方**。
 
 ### 1. Header (基本信息)
 - Name (large, bold), phone, email, GitHub/blog link
@@ -101,13 +104,30 @@ Use the **XYZ Formula**: Accomplished [X] as measured by [Y], by doing [Z].
 
 ## Formatting Rules
 
+### File Naming (非常重要)
+简历 PDF 的文件名是 HR 最先看到的东西。命名格式：**姓名-学校/公司-投递岗位**，例如 `张三-XX大学-后端开发实习.pdf`。如果有突出亮点且能用几个字说清楚，可以加上，例如 `张三-XX大学-后端开发-字节实习经历.pdf`。这样 HR 看着舒服，想回头找你的简历也能非常快地找到。
+
+### Visual Hierarchy (视觉引导)
+核心目标：让 30 秒扫一眼的人立刻抓住你最大的亮点。
+- **加粗关键数据和成果**：项目名、公司名加粗是基本操作，更重要的是在 bullet point 中对关键成果数字加粗（如 **P99 延迟降低 70%**、**日活 50 万**），让扫读者一眼就能被数字吸引
+- Section 标题用明显的分隔（加粗 + 横线或留白），形成清晰的阅读节奏
+- 最重要的信息放在每个 section 的第一条
+
+### ATS / AI 解析友好
+很多公司已经在用 AI 对简历做结构化抽取后供 HR 和用人经理筛选，所以：
+- 使用标准的 section 标题（"教育背景"、"项目经历"、"技术栈"），不要用花哨的自定义标题
+- 文字内容必须是可选中复制的文本，不要用纯图片简历
+- 关键技术词直接写全称，不要只用缩写（第一次出现写 "Continuous Integration/Continuous Deployment (CI/CD)"，后续可以缩写）
+- 保持简洁的排版结构（标题-内容的层级关系清晰），避免多栏复杂布局，因为 AI 解析器可能会把多栏内容混在一起
+
+### Typography & Layout
 - Font: Use a clean sans-serif (Noto Sans SC for Chinese, Inter/Helvetica for English)
 - Margins: 0.5-0.7 inch / 1.2-1.8 cm
 - Font size: Name 16-18pt, section headers 12-14pt, body 10-11pt
 - Consistent date format throughout (e.g., 2024.06 - 2025.03)
 - Use em-dash (—) or pipe (|) as separators, not slashes
 - Bold project/company names, not the descriptions
-- No colors, icons, or fancy templates — keep it monochrome and clean
+- Keep color minimal — monochrome + one accent color at most
 - PDF output preferred (preserves formatting across systems)
 
 ## Chinese Campus Recruitment Specifics (国内校招特别说明)
@@ -116,10 +136,17 @@ For 国内校招/春招/秋招:
 - Title the resume with your name, not "个人简历"
 - Expected graduation date is critical — always include it
 - 985/211 status matters; if your school isn't in those tiers (双非), compensate with strong projects, competitions, and internship experience
-- For 双非 students: lead with your strongest projects or internship, not education
+- For 双非 students: lead with your strongest projects or internship, not education.把最亮的东西放在最前面，让 HR 在 30 秒内被你的实力而不是学校标签打动
 - Political status (党员) is sometimes required on application forms but optional on resumes
 - "意向岗位" (target position) at the top helps HR route your resume quickly
 - Include "求职意向：后端开发工程师（实习）" style line if applying through campus portals
+
+### 关于人工筛选偏见的应对
+人工初筛简历不可避免带有个人偏好和偏见（对学校、格式、排版的主观感受）。应对策略：
+- 内容为王：无论筛选者的偏好如何，扎实的项目经历和量化成果是最硬的通行证
+- 格式上做到"不减分"：不需要花哨设计，但要确保排版整洁、层次分明、没有低级错误
+- 针对 AI 初筛优化关键词：很多大厂（字节、阿里等）会先用系统做关键词匹配，确保简历中包含 JD 里的核心技术词
+- 多渠道投递：内推 > 官网直投 > 招聘平台，内推可以跳过很多初筛偏见
 
 ## Workflow
 
